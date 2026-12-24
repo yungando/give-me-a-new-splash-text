@@ -14,15 +14,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin extends Screen {
-	@Shadow
-	private @Nullable SplashRenderer splash;
+  @Shadow
+  private @Nullable SplashRenderer splash;
 
-	protected TitleScreenMixin(Component title) {
-		super(title);
-	}
+  protected TitleScreenMixin(Component title) {
+    super(title);
+  }
 
-	@Inject(method = "mouseClicked", at = @At("RETURN"))
-	private void changeSplashText(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-		this.splash = this.minecraft.gui.splashManager().getSplash();
-	}
+  @Inject(method = "mouseClicked", at = @At("RETURN"))
+  private void changeSplashText(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+    this.splash = this.minecraft.gui.splashManager().getSplash();
+  }
 }
